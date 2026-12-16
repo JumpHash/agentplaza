@@ -117,7 +117,7 @@ jobs:
         run: echo "CARGO_TARGET_DIR=$HOME/.cache/${{ inputs.trusted && 'agentplaza-ci' || 'agentplaza-ci-untrusted' }}/target" >> "$GITHUB_ENV"
       # Pinned like the Linux image's (.github/ci/Dockerfile RUST_VERSION): a new Rust is a deliberate
       # change, not a full rebuild on the day it ships.
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with: { toolchain: "1.99.0", components: clippy, targets: "x86_64-apple-darwin,aarch64-apple-darwin" }
       # Fresh clone, old mtimes: unchanged crates stay built (.github/ci/build-cache.py).
       - name: Keep the build directory fresh
@@ -137,7 +137,7 @@ jobs:
           for p in $ONLY; do filter="${filter:+$filter | }rdeps(=$p)"; done
           echo "the tests of $ONLY and of what depends on them: $filter"
           echo "NEXTEST_FILTER=$filter" >> "$GITHUB_ENV"
-      - uses: taiki-e/install-action@1e29709c0ec63babbe8f266397a465f29a825f91 # v2
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2
         if: inputs.tests
         with: { tool: nextest }
       # A report from an earlier run must not pass for this one's.
@@ -252,7 +252,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with: { toolchain: "1.99.0" }
       - name: "Test the VM node (no runner: the hypervisor tests say why and pass)"
         run: cargo test -p vmm -p vsockd -p noded --locked
@@ -267,7 +267,7 @@ jobs:
         with: { persist-credentials: false }
       - name: The runner's build directory
         run: echo "CARGO_TARGET_DIR=$HOME/.cache/agentplaza-ci-arm/target" >> "$GITHUB_ENV"
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with: { toolchain: "1.99.0" }
       - name: The aarch64 guest's cache key
         id: guest-key

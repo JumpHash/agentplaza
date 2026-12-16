@@ -128,7 +128,7 @@ jobs:
           echo "DOTNET_INSTALL_DIR=$home/.dotnet" >> "$GITHUB_ENV"
       # Pinned like the Linux image's (.github/ci/Dockerfile RUST_VERSION): a new Rust is a deliberate
       # change, not a full rebuild on the day it ships.
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with: { toolchain: "1.99.0", components: clippy, targets: "${{ env.TRIPLE }}" }
       # Fresh clone, old mtimes: unchanged crates stay built (.github/ci/build-cache.py).
       - name: Keep the build directory fresh
@@ -146,7 +146,7 @@ jobs:
           for p in $ONLY; do filter="${filter:+$filter | }rdeps(=$p)"; done
           echo "the tests of $ONLY and of what depends on them: $filter"
           echo "NEXTEST_FILTER=$filter" >> "$GITHUB_ENV"
-      - uses: taiki-e/install-action@1e29709c0ec63babbe8f266397a465f29a825f91 # v2
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2
         if: inputs.tests
         with: { tool: nextest }
       # A report from an earlier run must not pass for this one's.
@@ -213,7 +213,7 @@ jobs:
           # A hand-run package (no release job built the guest) may go without it.
           APZ_ALLOW_NO_GUEST: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: packaging/scripts/stage.sh ${{ env.TRIPLE }} "$CARGO_TARGET_DIR/${{ env.TRIPLE }}/release" stage "$VERSION"
-      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         if: inputs.package
         with: { dotnet-version: 8.0.x }
       - name: Package
